@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DaFz Store — Premium Panel & Bot WA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;--bg2:#0f0f0f;--card:#121212;--border:#222;--border2:#2a2a2a;
+  --text:#e8e8e8;--muted:#666;--accent:#c8a96e;--accent2:#e8c87a;--white:#fff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;padding-bottom:80px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 70% 20%,#1a1208 0%,transparent 60%),radial-gradient(ellipse 40% 60% at 30% 80%,#0d0d0d 0%,#080808 100%)}
+.hero-lines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(200,169,110,0.03) 80px,rgba(200,169,110,0.03) 81px)}
+.hero-anime{position:absolute;right:-20px;top:0;height:100%;width:55%;object-fit:cover;object-position:top center;-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,0.85) 20%,transparent 85%);opacity:0.7}
+.hero-content{position:relative;z-index:2;padding:0 40px;max-width:620px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(200,169,110,0.3);border-radius:2px;padding:6px 14px;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:28px;background:rgba(200,169,110,0.05)}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;}
+h1.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,12vw,7rem);line-height:0.9;color:var(--white);margin-bottom:6px}
+h1.hero-title span{color:var(--accent)}
+.hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.1rem,3vw,1.5rem);font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.hero-tags{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.hero-tag{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.hero-tag::before{content:'';width:16px;height:1px;background:var(--accent)}
+.hero-cta{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#080808;padding:14px 32px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));cursor:pointer;border:none}
+.hero-cta:hover{background:var(--accent2)}
+
+section{padding:80px 40px}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:'';flex:1;height:1px;background:rgba(200,169,110,0.2)}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3rem);color:var(--white);margin-bottom:48px}
+.divider{height:1px;background:linear-gradient(to right,transparent,var(--border2),transparent);margin:0 40px}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-bottom:24px}
+.price-cell{border:1px solid var(--border2);padding:14px 8px;text-align:center;background:var(--card);cursor:pointer;transition:0.12s}
+.price-cell:hover,.price-cell.selected{border-color:rgba(200,169,110,0.6);transform:translateY(-2px);background:rgba(200,169,110,0.08)}
+.price-cell.selected{box-shadow:0 0 0 1px var(--accent)}
+.price-cell .gb{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--white)}
+.price-cell .rp{font-size:10px;color:var(--accent);margin-top:4px}
+.original-price{text-decoration:line-through;font-size:8px;color:#888;display:block}
+.discount-badge{background:#c8a96e;color:#000;font-size:9px;padding:2px 6px;border-radius:2px;display:inline-block;margin-top:4px}
+
+.unlimited-card{border:1px solid rgba(200,169,110,0.4);background:linear-gradient(135deg,rgba(200,169,110,0.08),rgba(200,169,110,0.02));padding:20px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;cursor:pointer}
+.unlimited-card:hover,.unlimited-card.selected{background:linear-gradient(135deg,rgba(200,169,110,0.15),rgba(200,169,110,0.05));box-shadow:0 0 0 1px var(--accent)}
+.unlimited-label{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--accent)}
+.unlimited-price{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--white)}
+.unlimited-note{font-size:11px;color:var(--muted)}
+
+.bot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.bot-card{border:1px solid var(--border2);background:var(--card);padding:28px;cursor:pointer;transition:0.15s}
+.bot-card:hover,.bot-card.selected{border-color:rgba(200,169,110,0.5);transform:translateY(-4px)}
+.bot-card.selected{box-shadow:0 0 0 1px var(--accent)}
+.bot-card.featured{border-color:rgba(200,169,110,0.35);background:linear-gradient(135deg,rgba(200,169,110,0.06),var(--card))}
+.bot-tier{font-size:10px;letter-spacing:0.2em;color:var(--accent);margin-bottom:12px}
+.bot-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--white)}
+.bot-price{font-size:2rem;font-weight:700;color:var(--accent2)}
+.bot-period{font-size:11px;color:var(--muted)}
+.bot-divider{height:1px;background:var(--border2);margin:20px 0}
+.bot-feature{display:flex;gap:10px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.bot-feature::before{content:'—';color:var(--accent)}
+
+.jasa-card{border:1px solid var(--border2);background:var(--card);padding:32px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;cursor:pointer}
+.jasa-card:hover,.jasa-card.selected{border-color:rgba(200,169,110,0.5);box-shadow:0 0 0 1px var(--accent)}
+.jasa-info .title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--white)}
+.jasa-info .desc{font-size:13px;color:var(--muted);margin-top:6px}
+.jasa-price{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--accent)}
+.jasa-once{font-size:11px;color:var(--muted)}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.info-block-title{font-size:12px;letter-spacing:0.15em;color:var(--accent);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border2)}
+.schedule-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.schedule-time{color:var(--accent)}
+.pay-method{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.pay-icon{width:36px;height:36px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center}
+.pay-name{font-weight:600;color:var(--white)}
+
+.garansi-card{background:linear-gradient(135deg,rgba(200,169,110,0.06),transparent);border:1px solid rgba(200,169,110,0.2);padding:40px;text-align:center}
+.garansi-icon{font-size:2.5rem}
+.garansi-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--white);margin:12px 0}
+.garansi-text{font-size:14px;color:var(--muted)}
+
+.cart-bar{position:fixed;bottom:0;left:0;right:0;z-index:999;background:rgba(10,10,10,0.97);border-top:1px solid var(--border2);padding:16px 24px;display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.cart-bar.visible{display:flex}
+.cart-items{font-size:13px;color:var(--text)}
+.cart-total{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--accent)}
+.cart-btn,.modal-wa-btn{background:var(--accent);color:#080808;border:none;padding:12px 28px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:0.1em;cursor:pointer}
+.cart-clear{background:none;border:1px solid var(--border2);color:var(--muted);padding:12px 16px;cursor:pointer}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#0f0f0f;border:1px solid var(--border2);max-width:480px;width:100%;padding:40px;position:relative}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
+.modal-input{width:100%;background:#0a0a0a;border:1px solid var(--border2);color:var(--text);padding:12px;margin-bottom:16px}
+
+.admin-panel{background:#111;border:1px solid var(--border2);padding:20px;margin-top:30px}
+.admin-toggle{background:var(--border2);border:none;color:var(--accent);padding:8px 16px;cursor:pointer}
+.admin-content{display:none;margin-top:15px}
+.admin-content.open{display:block}
+.admin-btn{background:var(--accent);color:#000;border:none;padding:8px 16px;cursor:pointer}
+
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0}
+.testi-card{background:#111;border:1px solid var(--border2);padding:20px}
+.testi-text{font-size:14px;color:#ccc;margin-bottom:12px}
+.testi-author{color:var(--accent);font-weight:600}
+.testi-date{font-size:10px;color:#666;margin-left:8px}
+.public-add-form{background:#111;border:1px solid var(--border2);padding:20px;margin-top:20px}
+.form-row{display:flex;gap:12px;flex-wrap:wrap}
+.form-row input,.form-row textarea{background:#0a0a0a;border:1px solid var(--border2);color:var(--text);padding:10px;flex:1}
+.public-submit-btn{background:var(--accent);color:#000;border:none;padding:10px 24px;cursor:pointer;font-weight:bold}
+.delete-testi{background:transparent;border:none;color:#ff5555;cursor:pointer;font-size:11px;margin-left:10px}
+
+.cta-section{padding:100px 40px;text-align:center}
+.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,8vw,5rem);color:var(--white)}
+.cta-btn{display:inline-flex;gap:12px;background:var(--accent);color:#080808;padding:16px 40px;text-decoration:none}
+.floating-wa{position:fixed;right:18px;bottom:90px;width:55px;height:55px;border-radius:50%;background:#c8a96e;color:#000;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:22px;z-index:999}
+.countdown-timer{position:fixed;bottom:160px;right:20px;background:#111;border:1px solid var(--accent);padding:8px 12px;font-size:12px;z-index:998}
+.fade-up{opacity:0;transform:translateY(24px);transition:0.6s}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){section{padding:60px 20px}.pricing-grid{grid-template-columns:repeat(3,1fr)}.info-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <img class="hero-anime" src="https://via.placeholder.com/600x1000.png?text=DaFz+Store" alt="">
+  <div class="hero-content">
+    <div class="hero-badge">DaFz Store Official</div>
+    <h1 class="hero-title">DaFz<br><span>Store</span></h1>
+    <p class="hero-sub">Premium Pterodactyl Panel</p>
+    <div class="hero-tags"><span class="hero-tag">Trusted</span><span class="hero-tag">No Ripper</span><span class="hero-tag">No Tipu-Tipu</span></div>
+    <button class="hero-cta" onclick="document.getElementById('panel-section').scrollIntoView({behavior:'smooth'})">Lihat Layanan</button>
+  </div>
+</div>
+<div class="divider"></div>
+
+<section id="panel-section">
+  <div class="container fade-up">
+    <div class="section-label">01 — Layanan</div>
+    <div class="section-title">Panel Pterodactyl</div>
+    <p style="font-size:11px;color:#666;margin-bottom:20px">✦ Tap harga yang kamu mau untuk pilih</p>
+    <div class="pricing-grid" id="panelGrid"></div>
+    <div class="unlimited-card" id="unlimitedCard"></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="container fade-up">
+    <div class="section-label">02 — Bot WhatsApp</div>
+    <div class="section-title">Sewa Bot WA</div>
+    <p style="font-size:11px;color:#666;margin-bottom:20px">✦ Tap paket yang kamu mau untuk pilih</p>
+    <div class="bot-grid" id="botGrid"></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="container fade-up">
+    <div class="section-label">03 — Jasa</div>
+    <div class="section-title">Pasang Bot</div>
+    <p style="font-size:11px;color:#666;margin-bottom:20px">✦ Tap untuk pilih</p>
+    <div id="jasaContainer"></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="container fade-up">
+    <div class="section-label">04 — Testimoni Asli</div>
+    <div class="section-title">Apa Kata Mereka?</div>
+    <div id="testimonialsList" class="testimonials-grid"></div>
+    
+    <div class="public-add-form">
+      <h4 style="color:var(--accent);margin-bottom:15px">✨ Bagikan pengalamanmu ✨</h4>
+      <div class="form-row">
+        <input type="text" id="publicTestiName" placeholder="Nama kamu">
+        <textarea id="publicTestiText" rows="2" placeholder="Tulis testimoni kamu di sini..."></textarea>
+        <button class="public-submit-btn" onclick="addPublicTestimonial()">Kirim Testimoni</button>
+      </div>
+      <p style="font-size:11px;color:#666;margin-top:10px">💾 Testimoni tersimpan otomatis di browser</p>
+    </div>
+    
+    <div style="margin-top:40px">
+      <div class="info-grid">
+        <div><div class="info-block-title">Jam Operasional</div><div class="schedule-item"><span>Senin – Jumat</span><span class="schedule-time">12.00 – 22.00 WIB</span></div><div class="schedule-item"><span>Sabtu</span><span class="schedule-time">12.00 – 24.00 WIB</span></div><div class="schedule-item"><span>Minggu</span><span class="schedule-time">04.00 – 24.00 WIB</span></div></div>
+        <div><div class="info-block-title">Metode Pembayaran</div><div class="pay-method"><div class="pay-icon">💙</div><div><div class="pay-name">DANA</div></div></div><div class="pay-method"><div class="pay-icon">📱</div><div><div class="pay-name">QRIS</div></div></div></div>
+      </div>
+    </div>
+
+    <div class="admin-panel">
+      <button class="admin-toggle" onclick="toggleAdminPanel()">🔐 Admin Atur Promo (password)</button>
+      <div id="adminContent" class="admin-content">
+        <input type="password" id="adminPassword" placeholder="Password" style="background:#0a0a0a;border:1px solid var(--border2);color:#fff;padding:8px;margin-right:10px">
+        <button class="admin-btn" onclick="checkAdminLogin()">Login</button>
+        <div id="promoControls" style="display:none;margin-top:20px">
+          <h4 style="color:var(--accent);margin-bottom:10px">🎯 Atur Diskon Global</h4>
+          <input type="number" id="discountPercent" placeholder="Persen diskon (0-90)" style="background:#0a0a0a;border:1px solid var(--border2);color:#fff;padding:8px;width:150px">
+          <button class="admin-btn" onclick="setGlobalDiscount()">Terapkan</button>
+          <p style="font-size:12px;color:#888;margin-top:10px">Contoh: 50% → harga 10rb jadi 5rb | 25% → 7.5rb</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="container fade-up">
+    <div class="garansi-card">
+      <div class="garansi-icon">🛡️</div>
+      <div class="garansi-title">Garansi Layanan</div>
+      <p class="garansi-text">Kami menjamin layanan aktif & berjalan dengan baik. Jika ada masalah, kami bantu hingga selesai tanpa biaya tambahan.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section fade-up">
+  <div class="cta-title">Siap Order?</div>
+  <p style="color:#666;margin-bottom:40px">Pilih layanan di atas atau hubungi langsung</p>
+  <a href="https://wa.me/6288708585088" target="_blank" class="cta-btn">Chat Kasir →</a>
+  <div style="margin-top:60px;font-size:11px;color:#333">© DaFz Store — Trusted & Fast · 2026</div>
+</div>
+
+<div class="cart-bar" id="cartBar">
+  <div><div style="font-size:10px;color:#666">Pesanan kamu</div><div class="cart-items" id="cartItems"></div></div>
+  <div class="cart-total" id="cartTotal"></div>
+  <button class="cart-clear" onclick="clearCart()">Batal</button>
+  <button class="cart-btn" onclick="openModal()">Confirm Order →</button>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div style="font-family:'Bebas Neue';font-size:1.8rem;color:white">Konfirmasi Order</div>
+    <div id="modalOrderList" style="margin:20px 0"></div>
+    <div style="display:flex;justify-content:space-between;margin:20px 0"><span>Total</span><span id="modalTotalPrice" style="color:var(--accent2);font-size:1.5rem"></span></div>
+    <input class="modal-input" id="buyerName" placeholder="Nama kamu (opsional)">
+    <select class="modal-input" id="payMethod"><option>DANA</option><option>QRIS</option></select>
+    <button class="modal-wa-btn" onclick="sendToWA()">Kirim Order via WhatsApp</button>
+  </div>
+</div>
+
+<a href="https://wa.me/6288708585088" class="floating-wa">✆</a>
+<div class="countdown-timer">⏱️ Promo: <span id="countdown">05:00:00</span></div>
+
+<script>
+// ==================== DATA PRODUK ====================
+const productData = {
+  panels: [1,2,3,4,5,6,7,8,9,10].map(gb => ({name:`Panel ${gb}GB`, originalPrice:gb*1000, gb})),
+  unlimited: {name:"Panel UNLIMITED", originalPrice:15000},
+  bots: [
+    {name:"Bot WA Paket Partner", originalPrice:5000, tier:"Partner"},
+    {name:"Bot WA Paket Premium", originalPrice:15000, tier:"Premium"},
+    {name:"Bot WA Paket Owner", originalPrice:35000, tier:"Owner"}
+  ],
+  jasa: {name:"Jasa Pasang Bot", originalPrice:5000}
+};
+
+// ==================== STORAGE KEYS ====================
+const STORAGE = {
+  testimonials: 'dafzstore_testimonials',
+  discount: 'dafzstore_discount'
+};
+
+// ==================== MANAJEMEN DISKON ====================
+function getDiscount() {
+  const stored = localStorage.getItem(STORAGE.discount);
+  return stored !== null ? parseInt(stored) : 0;
+}
+
+function setDiscount(percent) {
+  localStorage.setItem(STORAGE.discount, percent.toString());
+}
+
+function getDiscountedPrice(original) {
+  const discount = getDiscount();
+  if(discount <= 0) return original;
+  let discounted = original * (1 - discount/100);
+  return Math.round(discounted / 500) * 500;
+}
+
+// ==================== MANAJEMEN TESTIMONI ====================
+// KOSONG - tidak ada testimoni bawaan
+function getTestimonials() {
+  const stored = localStorage.getItem(STORAGE.testimonials);
+  if(stored) {
+    try {
+      return JSON.parse(stored);
+    } catch(e) {
+      return [];
+    }
+  }
+  return [];
+}
+
+function saveTestimonials(testimonials) {
+  localStorage.setItem(STORAGE.testimonials, JSON.stringify(testimonials));
+}
+
+// ==================== RENDER PRODUK ====================
+function renderProducts() {
+  const discount = getDiscount();
+  
+  // Panel Grid
+  const panelGrid = document.getElementById('panelGrid');
+  panelGrid.innerHTML = productData.panels.map(p => {
+    const price = getDiscountedPrice(p.originalPrice);
+    return `<div class="price-cell" data-name="${p.name}" data-price="${price}" data-original="${p.originalPrice}" onclick="toggleItem(this)">
+      <div class="gb">${p.gb}GB</div>
+      ${discount>0 ? `<span class="original-price">Rp${p.originalPrice.toLocaleString()}</span>` : ''}
+      <div class="rp">Rp${price.toLocaleString()}</div>
+      ${discount>0 ? `<span class="discount-badge">-${discount}%</span>` : ''}
+    </div>`;
+  }).join('');
+  
+  // Unlimited
+  const unlimitedPrice = getDiscountedPrice(productData.unlimited.originalPrice);
+  const unlimitedCard = document.getElementById('unlimitedCard');
+  unlimitedCard.setAttribute('data-name', productData.unlimited.name);
+  unlimitedCard.setAttribute('data-price', unlimitedPrice);
+  unlimitedCard.setAttribute('onclick', 'toggleItem(this)');
+  unlimitedCard.innerHTML = `
+    <div><div class="unlimited-label">⚡ UNLIMITED</div><div class="unlimited-note">Tanpa Batas Kuota — Per Bulan</div></div>
+    <div><div class="unlimited-price">Rp${unlimitedPrice.toLocaleString()}</div>${discount>0?`<span style="font-size:10px;color:#aaa"> (sebelum Rp${productData.unlimited.originalPrice.toLocaleString()})</span>`:''}</div>
+  `;
+  
+  // Bot Grid
+  const botGrid = document.getElementById('botGrid');
+  botGrid.innerHTML = productData.bots.map(b => {
+    const price = getDiscountedPrice(b.originalPrice);
+    return `<div class="bot-card ${b.tier==='Premium'?'featured':''}" data-name="${b.name}" data-price="${price}" data-original="${b.originalPrice}" onclick="toggleItem(this)">
+      <div class="bot-tier">${b.tier}</div>
+      <div class="bot-name">${b.name.replace('Bot WA Paket ','')}</div>
+      <div class="bot-price">Rp${price.toLocaleString()}</div>
+      <div class="bot-period">/ bulan</div>
+      <div class="bot-divider"></div>
+      <div class="bot-feature">Fitur lengkap & stabil</div>
+      ${discount>0?`<div class="bot-feature">🔥 Diskon ${discount}%!</div>`:''}
+    </div>`;
+  }).join('');
+  
+  // Jasa
+  const jasaPrice = getDiscountedPrice(productData.jasa.originalPrice);
+  const jasaContainer = document.getElementById('jasaContainer');
+  jasaContainer.innerHTML = `
+    <div class="jasa-card" data-name="${productData.jasa.name}" data-price="${jasaPrice}" data-original="${productData.jasa.originalPrice}" onclick="toggleItem(this)">
+      <div class="jasa-info"><div class="title">Jasa Pasang Bot</div><div class="desc">Proses cepat & bersih · Siap pakai tanpa ribet<br>Bayar sekali, langsung jalan</div></div>
+      <div class="jasa-price-wrap"><div class="jasa-price">Rp${jasaPrice.toLocaleString()}</div><div class="jasa-once">Sekali Bayar</div>${discount>0?`<div class="discount-badge" style="margin-top:5px">promo</div>`:''}</div>
+    </div>
+  `;
+}
+
+// ==================== RENDER TESTIMONI ====================
+function renderTestimonials() {
+  const testimonials = getTestimonials();
+  const container = document.getElementById('testimonialsList');
+  if(!container) return;
+  
+  if(testimonials.length === 0) {
+    container.innerHTML = '<div class="testi-card" style="text-align:center;color:#666">✨ Belum ada testimoni. Jadilah yang pertama! ✨</div>';
+    return;
+  }
+  
+  container.innerHTML = testimonials.map((t, idx) => `
+    <div class="testi-card">
+      <div class="testi-text">"${escapeHtml(t.text)}"</div>
+      <div class="testi-author">— ${escapeHtml(t.name)} <span class="testi-date">${t.date}</span>
+        <button class="delete-testi" onclick="deleteTestimonial(${idx})">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function escapeHtml(str) {
+  if(!str) return '';
+  return str.replace(/[&<>]/g, function(m) {
+    if(m==='&') return '&amp;';
+    if(m==='<') return '&lt;';
+    if(m==='>') return '&gt;';
+    return m;
+  });
+}
+
+// ==================== PUBLIC TESTIMONIAL (TANPA PASSWORD) ====================
+function addPublicTestimonial() {
+  const name = document.getElementById('publicTestiName').value.trim();
+  const text = document.getElementById('publicTestiText').value.trim();
+  
+  if(!name || !text) {
+    alert("Mohon isi nama dan testimoni!");
+    return;
+  }
+  
+  const testimonials = getTestimonials();
+  const now = new Date().toISOString().slice(0,10);
+  testimonials.unshift({name, text, date: now});
+  saveTestimonials(testimonials);
+  renderTestimonials();
+  
+  document.getElementById('publicTestiName').value = '';
+  document.getElementById('publicTestiText').value = '';
+  alert("✅ Terima kasih! Testimoni kamu sudah tersimpan.");
+}
+
+function deleteTestimonial(index) {
+  if(confirm("Hapus testimoni ini?")) {
+    const testimonials = getTestimonials();
+    testimonials.splice(index, 1);
+    saveTestimonials(testimonials);
+    renderTestimonials();
+  }
+}
+
+// ==================== CART ====================
+let cart = [];
+
+function toggleItem(el) {
+  const name = el.getAttribute('data-name');
+  const price = parseInt(el.getAttribute('data-price'));
+  const idx = cart.findIndex(i => i.name === name);
+  
+  if(idx > -1) {
+    cart.splice(idx, 1);
+    el.classList.remove('selected');
+  } else {
+    cart.push({name, price});
+    el.classList.add('selected');
+  }
+  updateCart();
+}
+
+function updateCart() {
+  const bar = document.getElementById('cartBar');
+  if(cart.length === 0) {
+    bar.classList.remove('visible');
+    return;
+  }
+  bar.classList.add('visible');
+  document.getElementById('cartItems').innerHTML = cart.map(i => i.name).join(' + ');
+  const total = cart.reduce((s,i) => s + i.price, 0);
+  document.getElementById('cartTotal').innerHTML = 'Rp' + total.toLocaleString('id-ID');
+}
+
+function clearCart() {
+  cart = [];
+  document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+  updateCart();
+}
+
+function openModal() {
+  if(cart.length === 0) return;
+  const listDiv = document.getElementById('modalOrderList');
+  listDiv.innerHTML = cart.map(i => `
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222">
+      <span>${i.name}</span>
+      <span style="color:var(--accent)">Rp${i.price.toLocaleString()}</span>
+    </div>
+  `).join('');
+  const total = cart.reduce((s,i) => s + i.price, 0);
+  document.getElementById('modalTotalPrice').innerHTML = 'Rp' + total.toLocaleString('id-ID');
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function sendToWA() {
+  const name = document.getElementById('buyerName').value.trim();
+  const pay = document.getElementById('payMethod').value;
+  const total = cart.reduce((s,i) => s + i.price, 0);
+  
+  let msg = '🦅 ORDER DAFZ STORE\n━━━━━━━━━━━━━━━━━\n';
+  if(name) msg += '👤 Nama: ' + name + '\n';
+  msg += '\n📦 Pesanan:\n';
+  cart.forEach(i => { msg += '▸ ' + i.name + ' — Rp' + i.price.toLocaleString() + '\n'; });
+  msg += '\n💰 Total: Rp' + total.toLocaleString() + '\n';
+  msg += '💳 Pembayaran: ' + pay + '\n';
+  msg += '━━━━━━━━━━━━━━━━━\nMohon konfirmasi order saya, terima kasih!';
+  
+  window.open('https://wa.me/6288708585088?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ==================== ADMIN PROMO ====================
+function toggleAdminPanel() {
+  document.getElementById('adminContent').classList.toggle('open');
+}
+
+function checkAdminLogin() {
+  const pwd = document.getElementById('adminPassword').value;
+  if(pwd === "DaFzStoreAmanah") {
+    document.getElementById('promoControls').style.display = 'block';
+    alert("✅ Login sukses! Kamu bisa atur diskon promo.");
+  } else {
+    alert("❌ Password salah!");
+  }
+}
+
+function setGlobalDiscount() {
+  let val = parseInt(document.getElementById('discountPercent').value);
+  if(isNaN(val)) val = 0;
+  if(val < 0) val = 0;
+  if(val > 90) val = 90;
+  setDiscount(val);
+  renderProducts();
+  clearCart();
+  alert(`✨ Diskon ${val}% telah diterapkan! Harga semua produk berubah.`);
+}
+
+// ==================== INITIALIZATION ====================
+renderProducts();
+renderTestimonials();
+
+// Countdown timer
+let sec = 18000;
+setInterval(() => {
+  sec--;
+  let h = String(Math.floor(sec/3600)).padStart(2,'0');
+  let m = String(Math.floor((sec%3600)/60)).padStart(2,'0');
+  let s = String(sec%60).padStart(2,'0');
+  const cd = document.getElementById('countdown');
+  if(cd) cd.innerText = `${h}:${m}:${s}`;
+}, 1000);
+
+// Scroll animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
